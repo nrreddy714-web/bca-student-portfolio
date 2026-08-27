@@ -1,41 +1,365 @@
-const menuBtn = document.getElementById("menuBtn");
-const navMenu = document.getElementById("navMenu");
-const topBtn = document.getElementById("topBtn");
+// =====================================================
+// BCA STUDENT PORTFOLIO - MAIN SCRIPT
+// =====================================================
 
-menuBtn.addEventListener("click", () => {
-  navMenu.classList.toggle("show");
-});
 
-document.querySelectorAll("#navMenu a").forEach(link => {
-  link.addEventListener("click", () => {
-    navMenu.classList.remove("show");
-  });
-});
+// =====================================================
+// ELEMENTS
+// =====================================================
 
-window.addEventListener("scroll", () => {
-  if (window.scrollY > 400) {
-    topBtn.style.display = "block";
-  } else {
-    topBtn.style.display = "none";
-  }
-});
+const menuBtn =
+    document.getElementById("menuBtn");
 
-topBtn.addEventListener("click", () => {
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
-});
+const navMenu =
+    document.getElementById("navMenu");
 
-document.getElementById("year").textContent = new Date().getFullYear();
-const themeBtn = document.getElementById("themeBtn");
+const topBtn =
+    document.getElementById("topBtn");
 
-themeBtn.addEventListener("click", () => {
-    document.body.classList.toggle("light-mode");
+const themeBtn =
+    document.getElementById("themeBtn");
 
-    if (document.body.classList.contains("light-mode")) {
-        themeBtn.textContent = "🌙";
-    } else {
-        themeBtn.textContent = "☀️";
+
+// =====================================================
+// MOBILE MENU
+// =====================================================
+
+if (menuBtn && navMenu) {
+
+    menuBtn.addEventListener(
+        "click",
+        function () {
+
+            navMenu.classList.toggle(
+                "show"
+            );
+
+            const isOpen =
+                navMenu.classList.contains(
+                    "show"
+                );
+
+            menuBtn.textContent =
+                isOpen
+                    ? "✕"
+                    : "☰";
+
+            menuBtn.setAttribute(
+                "aria-label",
+                isOpen
+                    ? "Close menu"
+                    : "Open menu"
+            );
+
+        }
+    );
+
+
+    // Close menu after clicking a link
+
+    document
+        .querySelectorAll(
+            "#navMenu a"
+        )
+        .forEach(
+            function (link) {
+
+                link.addEventListener(
+                    "click",
+                    function () {
+
+                        navMenu.classList.remove(
+                            "show"
+                        );
+
+                        menuBtn.textContent =
+                            "☰";
+
+                        menuBtn.setAttribute(
+                            "aria-label",
+                            "Open menu"
+                        );
+
+                    }
+                );
+
+            }
+        );
+
+}
+
+
+// =====================================================
+// BACK TO TOP BUTTON
+// =====================================================
+
+function updateTopButton() {
+
+    if (!topBtn) {
+        return;
     }
-});
+
+    if (
+        window.scrollY >
+        400
+    ) {
+
+        topBtn.style.display =
+            "flex";
+
+    }
+
+    else {
+
+        topBtn.style.display =
+            "none";
+
+    }
+
+}
+
+
+window.addEventListener(
+    "scroll",
+    updateTopButton
+);
+
+
+if (topBtn) {
+
+    topBtn.addEventListener(
+        "click",
+        function () {
+
+            window.scrollTo({
+
+                top: 0,
+
+                behavior: "smooth"
+
+            });
+
+        }
+    );
+
+}
+
+
+// =====================================================
+// CURRENT YEAR
+// =====================================================
+
+const yearElement =
+    document.getElementById(
+        "year"
+    );
+
+
+if (yearElement) {
+
+    yearElement.textContent =
+        new Date().getFullYear();
+
+}
+
+
+// =====================================================
+// THEME
+// =====================================================
+
+function applyTheme() {
+
+    if (!themeBtn) {
+        return;
+    }
+
+
+    const savedTheme =
+        localStorage.getItem(
+            "portfolio-theme"
+        );
+
+
+    if (
+        savedTheme ===
+        "light"
+    ) {
+
+        document.body.classList.add(
+            "light-mode"
+        );
+
+        themeBtn.textContent =
+            "🌙";
+
+        themeBtn.setAttribute(
+            "aria-label",
+            "Switch to dark mode"
+        );
+
+    }
+
+    else {
+
+        document.body.classList.remove(
+            "light-mode"
+        );
+
+        themeBtn.textContent =
+            "☀️";
+
+        themeBtn.setAttribute(
+            "aria-label",
+            "Switch to light mode"
+        );
+
+    }
+
+}
+
+
+function toggleTheme() {
+
+    const isLight =
+        document.body.classList.contains(
+            "light-mode"
+        );
+
+
+    if (isLight) {
+
+        document.body.classList.remove(
+            "light-mode"
+        );
+
+        localStorage.setItem(
+            "portfolio-theme",
+            "dark"
+        );
+
+        themeBtn.textContent =
+            "☀️";
+
+        themeBtn.setAttribute(
+            "aria-label",
+            "Switch to light mode"
+        );
+
+    }
+
+    else {
+
+        document.body.classList.add(
+            "light-mode"
+        );
+
+        localStorage.setItem(
+            "portfolio-theme",
+            "light"
+        );
+
+        themeBtn.textContent =
+            "🌙";
+
+        themeBtn.setAttribute(
+            "aria-label",
+            "Switch to dark mode"
+        );
+
+    }
+
+}
+
+
+if (themeBtn) {
+
+    themeBtn.addEventListener(
+        "click",
+        toggleTheme
+    );
+
+}
+
+
+// =====================================================
+// SCROLL REVEAL ANIMATION
+// =====================================================
+
+const revealElements =
+    document.querySelectorAll(
+        ".section, .card, .project, .contact-card, .timeline-item"
+    );
+
+
+if (
+    "IntersectionObserver"
+    in window
+) {
+
+    const observer =
+        new IntersectionObserver(
+            function (
+                entries,
+                observer
+            ) {
+
+                entries.forEach(
+                    function (
+                        entry
+                    ) {
+
+                        if (
+                            entry.isIntersecting
+                        ) {
+
+                            entry.target.classList.add(
+                                "revealed"
+                            );
+
+                            observer.unobserve(
+                                entry.target
+                            );
+
+                        }
+
+                    }
+                );
+
+            },
+            {
+                threshold: 0.12
+            }
+        );
+
+
+    revealElements.forEach(
+        function (element) {
+
+            element.classList.add(
+                "reveal-element"
+            );
+
+            observer.observe(
+                element
+            );
+
+        }
+    );
+
+}
+
+
+// =====================================================
+// INITIALIZE
+// =====================================================
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function () {
+
+        applyTheme();
+
+        updateTopButton();
+
+    }
+);
