@@ -6,7 +6,7 @@
 :root {
     --bg: #0b1120;
     --bg-alt: #101a2d;
-    --surface: rgba(22, 34, 55, 0.82);
+    --surface: rgba(22, 34, 55, 0.85);
     --surface-hover: #1a2a44;
     --text: #f1f5f9;
     --muted: #9aaac0;
@@ -148,18 +148,48 @@ body.light-mode .navbar {
 
 
 /* =========================================
-   HERO
+   HERO SECTION
    ========================================= */
 
 .hero {
+    position: relative;
+    isolation: isolate;
     width: min(1200px, 90%);
-    min-height: 650px;
+    min-height: 680px;
     margin: auto;
     padding: 100px 0;
     display: grid;
     grid-template-columns: 1.3fr 0.7fr;
     align-items: center;
     gap: 70px;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    top: 5%;
+    left: -15%;
+    background: #2563eb;
+    filter: blur(130px);
+    opacity: 0.12;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    right: -10%;
+    bottom: 5%;
+    background: #22d3ee;
+    filter: blur(130px);
+    opacity: 0.12;
+    z-index: -1;
+    pointer-events: none;
 }
 
 .availability {
@@ -257,6 +287,7 @@ body.light-mode .navbar {
 
 .social-links {
     display: flex;
+    flex-wrap: wrap;
     gap: 14px;
     align-items: center;
     margin-top: 35px;
@@ -270,11 +301,12 @@ body.light-mode .navbar {
 
 
 /* =========================================
-   PROFILE CARD
+   HERO GRAPHICS AND PROFILE
    ========================================= */
 
 .hero-visual {
     position: relative;
+    min-height: 450px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -286,11 +318,32 @@ body.light-mode .navbar {
     height: 320px;
     background: linear-gradient(130deg, #2563eb, #22d3ee);
     filter: blur(100px);
-    opacity: 0.2;
+    opacity: 0.25;
+}
+
+.hero-orbit {
+    position: absolute;
+    border: 1px solid rgba(96, 165, 250, 0.22);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.orbit-one {
+    width: 420px;
+    height: 420px;
+    transform: rotateX(65deg);
+}
+
+.orbit-two {
+    width: 350px;
+    height: 350px;
+    transform: rotateY(65deg);
+    border-color: rgba(34, 211, 238, 0.2);
 }
 
 .profile-card {
     position: relative;
+    z-index: 2;
     width: min(100%, 350px);
     padding: 38px 30px;
     text-align: center;
@@ -338,8 +391,62 @@ body.light-mode .navbar {
     justify-content: center;
     gap: 10px;
     margin-top: 12px;
-    font-size: 0.9rem;
+    font-size: 0.85rem;
     color: var(--muted);
+}
+
+.floating-badge {
+    position: absolute;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 15px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+    backdrop-filter: blur(15px);
+    box-shadow: var(--shadow);
+    font-size: 0.8rem;
+    font-weight: 700;
+    animation: float 4s ease-in-out infinite;
+}
+
+.floating-badge span {
+    font-size: 1.1rem;
+}
+
+.badge-python {
+    top: 12%;
+    left: -4%;
+}
+
+.badge-code {
+    top: 22%;
+    right: -6%;
+    animation-delay: 0.7s;
+}
+
+.badge-ai {
+    bottom: 17%;
+    left: -5%;
+    animation-delay: 1.2s;
+}
+
+.badge-git {
+    bottom: 8%;
+    right: -2%;
+    animation-delay: 1.7s;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
 }
 
 
@@ -607,18 +714,6 @@ body.light-mode .navbar {
     font-size: 0.75rem;
 }
 
-.project-link {
-    display: inline-block;
-    margin-top: 22px;
-    color: var(--secondary);
-    font-size: 0.9rem;
-    font-weight: 700;
-}
-
-.project-link:hover {
-    color: var(--primary);
-}
-
 
 /* =========================================
    EDUCATION
@@ -676,7 +771,7 @@ body.light-mode .navbar {
     width: min(1000px, 100%);
     margin: auto;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 20px;
 }
 
@@ -750,42 +845,6 @@ footer {
 
 
 /* =========================================
-   ANIMATIONS
-   ========================================= */
-
-@media (prefers-reduced-motion: no-preference) {
-    .hero-content {
-        animation: slideUp 0.8s ease both;
-    }
-
-    .hero-visual {
-        animation: slideUp 1s ease both;
-    }
-
-    .section-heading,
-    .about-grid,
-    .skills-grid,
-    .projects-grid,
-    .education-card,
-    .contact-grid {
-        animation: slideUp 0.7s ease both;
-    }
-}
-
-@keyframes slideUp {
-    from {
-        opacity: 0;
-        transform: translateY(25px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-
-/* =========================================
    RESPONSIVE DESIGN
    ========================================= */
 
@@ -805,6 +864,14 @@ footer {
 
     #navMenu a {
         font-size: 0.8rem;
+    }
+
+    .badge-python {
+        left: -2%;
+    }
+
+    .badge-code {
+        right: -2%;
     }
 }
 
@@ -864,6 +931,7 @@ footer {
 
     .hero-visual {
         margin-top: 25px;
+        min-height: 440px;
     }
 
     .about-grid {
@@ -879,7 +947,7 @@ footer {
     }
 
     .contact-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, 1fr);
     }
 
     .section {
@@ -898,13 +966,53 @@ footer {
         font-size: 1rem;
     }
 
+    .hero-visual {
+        min-height: 400px;
+    }
+
     .profile-card {
         padding: 28px 20px;
+        width: 290px;
     }
 
     .profile-image {
         width: 145px;
         height: 145px;
+    }
+
+    .orbit-one {
+        width: 320px;
+        height: 320px;
+    }
+
+    .orbit-two {
+        width: 280px;
+        height: 280px;
+    }
+
+    .floating-badge {
+        padding: 8px 10px;
+        font-size: 0.7rem;
+    }
+
+    .badge-python {
+        top: 2%;
+        left: 0;
+    }
+
+    .badge-code {
+        top: 15%;
+        right: -2%;
+    }
+
+    .badge-ai {
+        bottom: 12%;
+        left: 0;
+    }
+
+    .badge-git {
+        bottom: 3%;
+        right: 0;
     }
 
     .skills-grid {
@@ -920,6 +1028,10 @@ footer {
         padding: 22px;
     }
 
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
     .education-card {
         flex-direction: column;
         padding: 25px;
@@ -928,4 +1040,22 @@ footer {
     .section-heading h2 {
         font-size: 2.2rem;
     }
+}
+
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
 }
