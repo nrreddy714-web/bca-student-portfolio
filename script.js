@@ -1,365 +1,174 @@
-// =====================================================
-// BCA STUDENT PORTFOLIO - MAIN SCRIPT
-// =====================================================
 
+/* ==========================================
+   NARENDRA REDDY - PORTFOLIO JAVASCRIPT
+========================================== */
 
-// =====================================================
-// ELEMENTS
-// =====================================================
+document.addEventListener("DOMContentLoaded", function () {
 
-const menuBtn =
-    document.getElementById("menuBtn");
+    // MOBILE NAVIGATION
+    const menuBtn = document.getElementById("menuBtn");
+    const navMenu = document.getElementById("navMenu");
 
-const navMenu =
-    document.getElementById("navMenu");
+    if (menuBtn && navMenu) {
+        menuBtn.addEventListener("click", function () {
+            const isOpen = navMenu.classList.toggle("show");
 
-const topBtn =
-    document.getElementById("topBtn");
-
-const themeBtn =
-    document.getElementById("themeBtn");
-
-
-// =====================================================
-// MOBILE MENU
-// =====================================================
-
-if (menuBtn && navMenu) {
-
-    menuBtn.addEventListener(
-        "click",
-        function () {
-
-            navMenu.classList.toggle(
-                "show"
-            );
-
-            const isOpen =
-                navMenu.classList.contains(
-                    "show"
-                );
-
-            menuBtn.textContent =
-                isOpen
-                    ? "✕"
-                    : "☰";
-
+            menuBtn.textContent = isOpen ? "✕" : "☰";
+            menuBtn.setAttribute("aria-expanded", String(isOpen));
             menuBtn.setAttribute(
                 "aria-label",
-                isOpen
-                    ? "Close menu"
-                    : "Open menu"
+                isOpen ? "Close navigation menu" : "Open navigation menu"
             );
+        });
 
-        }
-    );
-
-
-    // Close menu after clicking a link
-
-    document
-        .querySelectorAll(
-            "#navMenu a"
-        )
-        .forEach(
-            function (link) {
-
-                link.addEventListener(
-                    "click",
-                    function () {
-
-                        navMenu.classList.remove(
-                            "show"
-                        );
-
-                        menuBtn.textContent =
-                            "☰";
-
-                        menuBtn.setAttribute(
-                            "aria-label",
-                            "Open menu"
-                        );
-
-                    }
-                );
-
-            }
-        );
-
-}
-
-
-// =====================================================
-// BACK TO TOP BUTTON
-// =====================================================
-
-function updateTopButton() {
-
-    if (!topBtn) {
-        return;
-    }
-
-    if (
-        window.scrollY >
-        400
-    ) {
-
-        topBtn.style.display =
-            "flex";
-
-    }
-
-    else {
-
-        topBtn.style.display =
-            "none";
-
-    }
-
-}
-
-
-window.addEventListener(
-    "scroll",
-    updateTopButton
-);
-
-
-if (topBtn) {
-
-    topBtn.addEventListener(
-        "click",
-        function () {
-
-            window.scrollTo({
-
-                top: 0,
-
-                behavior: "smooth"
-
+        navMenu.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                navMenu.classList.remove("show");
+                menuBtn.textContent = "☰";
+                menuBtn.setAttribute("aria-expanded", "false");
+                menuBtn.setAttribute("aria-label", "Open navigation menu");
             });
+        });
 
-        }
-    );
-
-}
-
-
-// =====================================================
-// CURRENT YEAR
-// =====================================================
-
-const yearElement =
-    document.getElementById(
-        "year"
-    );
-
-
-if (yearElement) {
-
-    yearElement.textContent =
-        new Date().getFullYear();
-
-}
-
-
-// =====================================================
-// THEME
-// =====================================================
-
-function applyTheme() {
-
-    if (!themeBtn) {
-        return;
-    }
-
-
-    const savedTheme =
-        localStorage.getItem(
-            "portfolio-theme"
-        );
-
-
-    if (
-        savedTheme ===
-        "light"
-    ) {
-
-        document.body.classList.add(
-            "light-mode"
-        );
-
-        themeBtn.textContent =
-            "🌙";
-
-        themeBtn.setAttribute(
-            "aria-label",
-            "Switch to dark mode"
-        );
-
-    }
-
-    else {
-
-        document.body.classList.remove(
-            "light-mode"
-        );
-
-        themeBtn.textContent =
-            "☀️";
-
-        themeBtn.setAttribute(
-            "aria-label",
-            "Switch to light mode"
-        );
-
-    }
-
-}
-
-
-function toggleTheme() {
-
-    const isLight =
-        document.body.classList.contains(
-            "light-mode"
-        );
-
-
-    if (isLight) {
-
-        document.body.classList.remove(
-            "light-mode"
-        );
-
-        localStorage.setItem(
-            "portfolio-theme",
-            "dark"
-        );
-
-        themeBtn.textContent =
-            "☀️";
-
-        themeBtn.setAttribute(
-            "aria-label",
-            "Switch to light mode"
-        );
-
-    }
-
-    else {
-
-        document.body.classList.add(
-            "light-mode"
-        );
-
-        localStorage.setItem(
-            "portfolio-theme",
-            "light"
-        );
-
-        themeBtn.textContent =
-            "🌙";
-
-        themeBtn.setAttribute(
-            "aria-label",
-            "Switch to dark mode"
-        );
-
-    }
-
-}
-
-
-if (themeBtn) {
-
-    themeBtn.addEventListener(
-        "click",
-        toggleTheme
-    );
-
-}
-
-
-// =====================================================
-// SCROLL REVEAL ANIMATION
-// =====================================================
-
-const revealElements =
-    document.querySelectorAll(
-        ".section, .card, .project, .contact-card, .timeline-item"
-    );
-
-
-if (
-    "IntersectionObserver"
-    in window
-) {
-
-    const observer =
-        new IntersectionObserver(
-            function (
-                entries,
-                observer
+        document.addEventListener("click", function (event) {
+            if (
+                navMenu.classList.contains("show") &&
+                !navMenu.contains(event.target) &&
+                !menuBtn.contains(event.target)
             ) {
+                navMenu.classList.remove("show");
+                menuBtn.textContent = "☰";
+                menuBtn.setAttribute("aria-expanded", "false");
+            }
+        });
+    }
 
-                entries.forEach(
-                    function (
-                        entry
-                    ) {
+    // DARK AND LIGHT THEME
+    const themeBtn = document.getElementById("themeBtn");
 
-                        if (
-                            entry.isIntersecting
-                        ) {
+    function applyTheme(theme) {
+        document.body.classList.toggle("light-mode", theme === "light");
 
-                            entry.target.classList.add(
-                                "revealed"
-                            );
+        if (themeBtn) {
+            themeBtn.textContent = theme === "light" ? "☾" : "☀";
+            themeBtn.setAttribute(
+                "aria-label",
+                theme === "light" ? "Switch to dark theme" : "Switch to light theme"
+            );
+        }
+    }
 
-                            observer.unobserve(
-                                entry.target
-                            );
+    let savedTheme = "dark";
 
-                        }
+    try {
+        savedTheme = localStorage.getItem("portfolio-theme") || "dark";
+    } catch (error) {
+        savedTheme = "dark";
+    }
 
+    applyTheme(savedTheme);
+
+    if (themeBtn) {
+        themeBtn.addEventListener("click", function () {
+            const newTheme = document.body.classList.contains("light-mode")
+                ? "dark"
+                : "light";
+
+            applyTheme(newTheme);
+
+            try {
+                localStorage.setItem("portfolio-theme", newTheme);
+            } catch (error) {
+                // Theme still works for the current page session.
+            }
+        });
+    }
+
+    // CURRENT YEAR
+    const yearElement = document.getElementById("year");
+
+    if (yearElement) {
+        yearElement.textContent = new Date().getFullYear();
+    }
+
+    // BACK TO TOP
+    const topBtn = document.getElementById("topBtn");
+
+    function updateTopButton() {
+        if (topBtn) {
+            topBtn.classList.toggle("show", window.scrollY > 350);
+        }
+    }
+
+    window.addEventListener("scroll", updateTopButton, { passive: true });
+    updateTopButton();
+
+    if (topBtn) {
+        topBtn.addEventListener("click", function () {
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        });
+    }
+
+    // SCROLL REVEAL ANIMATION
+    const revealElements = document.querySelectorAll(".reveal");
+
+    if ("IntersectionObserver" in window) {
+        const revealObserver = new IntersectionObserver(
+            function (entries, observer) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("visible");
+                        observer.unobserve(entry.target);
                     }
-                );
-
+                });
             },
             {
                 threshold: 0.12
             }
         );
 
-
-    revealElements.forEach(
-        function (element) {
-
-            element.classList.add(
-                "reveal-element"
-            );
-
-            observer.observe(
-                element
-            );
-
-        }
-    );
-
-}
-
-
-// =====================================================
-// INITIALIZE
-// =====================================================
-
-document.addEventListener(
-    "DOMContentLoaded",
-    function () {
-
-        applyTheme();
-
-        updateTopButton();
-
+        revealElements.forEach(function (element) {
+            revealObserver.observe(element);
+        });
+    } else {
+        revealElements.forEach(function (element) {
+            element.classList.add("visible");
+        });
     }
-);
+
+    // ANIMATED SKILL BARS
+    const skillBars = document.querySelectorAll(".bar span");
+
+    if ("IntersectionObserver" in window) {
+        const skillObserver = new IntersectionObserver(
+            function (entries, observer) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        const width = entry.target.getAttribute("data-width");
+
+                        if (width) {
+                            entry.target.style.width = width;
+                        }
+
+                        observer.unobserve(entry.target);
+                    }
+                });
+            },
+            {
+                threshold: 0.4
+            }
+        );
+
+        skillBars.forEach(function (bar) {
+            skillObserver.observe(bar);
+        });
+    } else {
+        skillBars.forEach(function (bar) {
+            bar.style.width = bar.getAttribute("data-width") || "0%";
+        });
+    }
+
+});
