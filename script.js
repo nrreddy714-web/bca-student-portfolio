@@ -1,7 +1,8 @@
 
 /* =========================================
-   PORTFOLIO JAVASCRIPT
+   NARENDRA REDDY - PORTFOLIO JAVASCRIPT
    ========================================= */
+
 
 // MOBILE NAVIGATION
 
@@ -19,6 +20,7 @@ if (menuBtn && navMenu) {
 
     });
 
+
     // Close menu after clicking a navigation link
 
     navMenu.querySelectorAll("a").forEach(link => {
@@ -26,7 +28,9 @@ if (menuBtn && navMenu) {
         link.addEventListener("click", () => {
 
             navMenu.classList.remove("show");
+
             menuBtn.textContent = "☰";
+
             menuBtn.setAttribute("aria-expanded", "false");
 
         });
@@ -47,11 +51,17 @@ if (themeToggle) {
     const savedTheme = localStorage.getItem("portfolio-theme");
 
     if (savedTheme === "light") {
+
         document.body.classList.add("light-mode");
+
         themeToggle.textContent = "☾";
+
     } else {
+
         themeToggle.textContent = "☀";
+
     }
+
 
     themeToggle.addEventListener("click", () => {
 
@@ -76,7 +86,9 @@ if (themeToggle) {
 const currentYear = document.getElementById("currentYear");
 
 if (currentYear) {
+
     currentYear.textContent = new Date().getFullYear();
+
 }
 
 
@@ -89,12 +101,17 @@ if (backToTop) {
     window.addEventListener("scroll", () => {
 
         if (window.scrollY > 400) {
+
             backToTop.classList.add("show");
+
         } else {
+
             backToTop.classList.remove("show");
+
         }
 
     });
+
 
     backToTop.addEventListener("click", () => {
 
@@ -115,12 +132,15 @@ document.addEventListener("click", event => {
     if (!navMenu || !menuBtn) return;
 
     const clickedInsideMenu = navMenu.contains(event.target);
+
     const clickedMenuButton = menuBtn.contains(event.target);
 
     if (!clickedInsideMenu && !clickedMenuButton) {
 
         navMenu.classList.remove("show");
+
         menuBtn.textContent = "☰";
+
         menuBtn.setAttribute("aria-expanded", "false");
 
     }
